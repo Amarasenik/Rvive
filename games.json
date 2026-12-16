@@ -45,7 +45,7 @@
     "title": "KotyLand",
     "version": "3.0",
     "icon": "https://raw.githubusercontent.com/Amarasenik/Rvive/refs/heads/main/icon.png",
-    "description": "꧁KOTYLAND꧂\n❥Добро пожаловать в KotyLand! Собирай котиков, покупай корм\n❥Ложи корм в миску прямо из шторки уведомлений!\n!>ВНИМАНИЕ!! ТУТ ЗАГРУЖЕНА СТАРАЯ ВЕРСИЯ 1.2",
+    "description": "꧁KOTYLAND꧂\n\n❥Добро пожаловать в KotyLand! Собирай котиков, покупай корм\n\n❥Ложи корм в миску прямо из шторки уведомлений!\n\n!>ВНИМАНИЕ!! ТУТ ЗАГРУЖЕНА СТАРАЯ ВЕРСИЯ 1.2",
     "platforms": {
       "windows": { "available": false, "url": "https://raw.githubusercontent.com/Amarasenik/Rvive/refs/heads/main/rvive.zip" },
       "android": { "available": true, "url": "https://github.com/Amarasenik/Rvive/raw/refs/heads/main/RELEASE.apk" }
