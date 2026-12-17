@@ -67,14 +67,18 @@
     }
   },
   {
-    "id": "6",
-    "title": "Побег от ТЦК: Global Run",
-    "version": "1.0",
-    "icon": "#",
-    "description": "Пока что игра в разработке.",
-    "platforms": {
-      "windows": { "available": false, "url": "#" },
-      "android": { "available": false, "url": "#" }
-    }
+  "id": "6",
+  "title": "Побег от ТЦК: Global Run",
+  "version": "1.0",
+  "icon": "#",
+  "description": "Пока что игра в разработке.",
+  "platforms": {
+    "windows": { "available": false, "url": "#", "RelDate": "2026.12.26;12:30" },
+    "android": { "available": false, "url": "#", "RelDate": "2026.12.26;12:30" }
+  },
+  "requirements": {
+    "pc": "OS: Windows 7/10/11, ОЗУ: 2/4 ГБ, GPU: GeForse 8600 GT, CPU: Amd FX-4100",
+    "android": "Android 5+."
   }
+ }
 ]
