@@ -134,7 +134,7 @@
             background: var(--card-bg);
             color: var(--text-main);
             border-color: var(--accent);
-            border-bottom: 2px solid var(--card-bg); /* Сливается с контентным блоком */
+            border-bottom: 2px solid var(--card-bg);
         }
 
         /* Контентная панель со скроллом */
@@ -183,6 +183,7 @@
             padding: 12px;
             border-radius: 10px;
             border: 1px solid #1c1e26;
+            white-space: pre-wrap;
         }
 
         /* Большая кнопка Скачать */
@@ -202,6 +203,10 @@
             box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
             transition: transform 0.1s, background 0.2s;
             margin-bottom: 20px;
+        }
+
+        .download-btn:hover {
+            background: var(--green-hover);
         }
 
         .download-btn:active {
@@ -224,7 +229,7 @@
             box-shadow: none;
         }
 
-        /* Кастомный красивый скроллбар */
+        /* Кастомный скроллбар */
         .content-box::-webkit-scrollbar {
             width: 6px;
         }
@@ -251,14 +256,16 @@
     </div>
 
     <script>
-        function switchTab(tabName) {
-            // Переключаем активные кнопки вкладок
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
+        const FALLBACK_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='75' height='75' viewBox='0 0 75 75'%3E%3Crect width='75' height='75' rx='14' fill='%2320232c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23949ba4' font-family='sans-serif' font-size='16' font-weight='bold'%3EAPP%3C/text%3E%3C/svg%3E";
 
-            // Переключаем контент
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.querySelector(`[onclick="switchTab('${tabName}')"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-            document.getElementById(`tab-${tabName}`).classList.add('active');
+            const activeContent = document.getElementById(`tab-${tabName}`);
+            if (activeContent) activeContent.classList.add('active');
         }
 
         async function loadGameDetails() {
@@ -272,13 +279,14 @@
             }
 
             try {
-                // Подгружаем твой games.json (укажи актуальный путь или сырую ссылку github)
-                const res = await fetch('https://raw.githubusercontent.com/Amarasenik/Rvive/refs/heads/main/games.json');
+                const jsonUrl = `https://raw.githubusercontent.com/Amarasenik/Rvive/refs/heads/main/games.json?t=${Date.now()}`;
+                const res = await fetch(jsonUrl);
                 if (!res.ok) throw new Error('Не удалось получить базу данных');
-                
+
                 const apps = await res.json();
-                // Ищем элемент, у которого совпадает id (или создадим поле id в json, либо ищем по имени/заголовку)
-                const app = apps.find(item => item.id === appId || item.title.toLowerCase() === appId.toLowerCase());
+                const app = apps.find(
+                    item => item.id === appId || item.title.toLowerCase() === appId.toLowerCase()
+                );
 
                 if (!app) {
                     container.innerHTML = `<div class="loader" style="color: #ff3333;">Приложение с ID "${appId}" не найдено в базе данных!</div>`;
@@ -287,54 +295,53 @@
 
                 const win = app.platforms?.windows || {};
                 const android = app.platforms?.android || {};
+                const reqs = app.requirements || {};
+
+                const pcReqText = reqs.pc || reqs.windows || win.requirements || 'Требования не указаны.';
+                const androidReqText = reqs.android || android.requirements || 'Требования не указаны.';
+
+                document.title = `${app.title} — RVIVE`;
 
                 container.innerHTML = `
-                    <!-- Шапка игры (Иконка + Название) -->
                     <div class="game-top-card">
-                        <img src="${app.icon || ''}" alt="${app.title}" class="game-icon" onerror="this.src='https://via.placeholder.com/75?text=APP'">
+                        <img src="${app.icon || FALLBACK_ICON}" alt="${app.title}" class="game-icon" onerror="this.onerror=null; this.src='${FALLBACK_ICON}'">
                         <div class="game-title-area">
                             <h2>${app.title}</h2>
                             <span class="badge">v${app.version || '1.0'}</span>
                         </div>
                     </div>
 
-                    <!-- Вкладки -->
                     <div class="tabs-container">
                         <div class="tab-btn active" onclick="switchTab('desc')">Описание</div>
                         <div class="tab-btn" onclick="switchTab('win')">Windows</div>
                         <div class="tab-btn" onclick="switchTab('android')">Android</div>
                     </div>
 
-                    <!-- Контент вкладок -->
                     <div class="content-box">
-                        <!-- Вкладка: Описание -->
                         <div id="tab-desc" class="tab-content active">
                             <div class="section-title">ОБ ИГРЕ</div>
                             <div class="desc-text">${app.description || 'Описание отсутствует.'}</div>
                         </div>
 
-                        <!-- Вкладка: Windows -->
                         <div id="tab-win" class="tab-content">
-                            ${win.available 
+                            ${win.available
                                 ? `<a href="${win.url}" class="download-btn" download>СКАЧАТЬ ДЛЯ ПК<span>Прямая ссылка</span></a>`
                                 : `<div class="download-btn btn-disabled">НЕДОСТУПНО<span>Версия для Windows пока отсутствует</span></div>`}
-                            
+
                             <div class="section-title">Системные требования (ПК):</div>
-                            <div class="requirements">${win.requirements || 'Требования не указаны.'}</div>
+                            <div class="requirements">${pcReqText}</div>
                         </div>
 
-                        <!-- Вкладка: Android -->
                         <div id="tab-android" class="tab-content">
-                            ${android.available 
+                            ${android.available
                                 ? `<a href="${android.url}" class="download-btn" download>СКАЧАТЬ APK<span>Для мобильных устройств</span></a>`
                                 : `<div class="download-btn btn-disabled">СКОРО<span>Версия для Android в разработке</span></div>`}
-                            
+
                             <div class="section-title">Системные требования (Android):</div>
-                            <div class="requirements">${android.requirements || 'Требования не указаны.'}</div>
+                            <div class="requirements">${androidReqText}</div>
                         </div>
                     </div>
                 `;
-
             } catch (err) {
                 console.error(err);
                 container.innerHTML = `<div class="loader" style="color: #ff3333;">Ошибка загрузки данных. Проверьте соединение или games.json.</div>`;
