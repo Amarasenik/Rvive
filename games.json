@@ -26,6 +26,17 @@
     }
   },
   {
+    "id": "errorapk",
+    "title": "ErrorAPK",
+    "version": "1.2",
+    "icon": "https://raw.githubusercontent.com/Amarasenik/Rvive/refs/heads/main/icon.png",
+    "description": "Было ли у вас такое, что вы хотели установить apk, но получали сухое "Приложение не установенно"? Это приложение это исправит! \n\nВы сможете посмотреть точные логи, почему приложение не установлено.",
+    "platforms": {
+      "windows": { "available": false, "url": "#" },
+      "android": { "available": true, "url": "https://github.com/Amarasenik/Rvive/raw/refs/heads/main/ErrorAPK_v1.2.apk" }
+    }
+  },
+  {
     "id": "vbrapp",
     "title": "Vibrator",
     "version": "2.1",
